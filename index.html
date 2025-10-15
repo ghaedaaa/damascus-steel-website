@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damascus Steel - Дамасская Сталь</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 80, 50, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 70, 40, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 48%, rgba(139, 69, 19, 0.05) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(160, 82, 45, 0.05) 50%, transparent 52%);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #8B4513;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        section {
+            margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .steel-pattern {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, 
+                #8B4513 0%, #A0522D 25%, #CD853F 50%, #A0522D 75%, #8B4513 100%);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+            border: 2px solid #5D4037;
+        }
+
+        .steel-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 48%, rgba(255,255,255,0.1) 50%, transparent 52%),
+                linear-gradient(0deg, transparent 48%, rgba(255,255,255,0.1) 50%, transparent 52%);
+            background-size: 30px 30px;
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        .steel-pattern::after {
+            content: '🗡️ Узор дамасской стали';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes shine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 17px;
+            position: relative;
+        }
+
+        li::before {
+            content: '⚔️';
+            position: absolute;
+            left: -25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e8f4f8;
+            transition: background-color 0.3s;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .step {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            color: #fff;
+            padding: 50px 0 30px;
+            border-top: 3px solid #e74c3c;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #e74c3c;
+            font-size: 22px;
+        }
+
+        .contact-info p {
+            margin-bottom: 12px;
+            color: #ecf0f1;
+            font-size: 16px;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .contact-info a:hover {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Дамасская Сталь</h1>
+                <nav>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#">История</a></li>
+                        <li><a href="#">Продукция</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about">
+            <h2>О компании</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Дамасская Сталь - это возрождение древних традиций кузнечного мастерства. Мы сохраняем и развиваем искусство создания легендарной дамасской стали, известной своей прочностью, остротой и уникальным узором.</p>
+                    <p>Наши мастера используют традиционные техники ковки, передаваемые из поколения в поколение. Каждое изделие создается вручную с соблюдением всех этапов древней технологии.</p>
+                    <p>С 1995 года мы производим эксклюзивные ножи, мечи и коллекционное оружие из настоящей дамасской стали для ценителей по всему миру.</p>
+                </div>
+                <div class="about-image">
+                    <div class="steel-pattern"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="advantages">
+            <h2>Наши преимущества</h2>
+            <ul>
+                <li>Аутентичная технология изготовления</li>
+                <li>Ручная работа мастеров с многолетним опытом</li>
+                <li>Использование высококачественных материалов</li>
+                <li>Уникальный узор на каждом изделии</li>
+                <li>Исключительная прочность и острота</li>
+            </ul>
+        </section>
+
+        <section class="products">
+            <h2>Популярная продукция</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Изделие</th>
+                        <th>Описание</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Охотничий нож "Волк"</td>
+                        <td>Классический охотничий нож с узором "волчий глаз"</td>
+                        <td>25,000 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Шеф-нож "Шамшир"</td>
+                        <td>Профессиональный кухонный нож с волнистым узором</td>
+                        <td>18,000 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Самурайский меч "Катана"</td>
+                        <td>Традиционный японский меч из многослойной дамасской стали</td>
+                        <td>120,000 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Кинжал "Джамбия"</td>
+                        <td>Арабский кинжал с изогнутым клинком и резной рукоятью</td>
+                        <td>45,000 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Коллекционный нож "Феникс"</td>
+                        <td>Эксклюзивный нож с узором в виде крыльев феникса</td>
+                        <td>35,000 руб.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="process">
+            <h2>Технология изготовления</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <h3>1. Подбор стали</h3>
+                    <p>Используем высокоуглеродистую и низкоуглеродистую сталь для создания контрастного узора</p>
+                </div>
+                <div class="step">
+                    <h3>2. Ковка</h3>
+                    <p>Многократная проковка и складывание стали создает уникальную слоистую структуру</p>
+                </div>
+                <div class="step">
+                    <h3>3. Травление</h3>
+                    <p>Химическая обработка выявляет красивый узор дамасской стали</p>
+                </div>
+                <div class="step">
+                    <h3>4. Закалка</h3>
+                    <p>Термическая обработка придает стали исключительную твердость и долговечность</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <h3>Контакты</h3>
+                    <p>Адрес: г. Москва, ул. Кузнечная, д. 15</p>
+                    <p>Телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                    <p>Email: <a href="mailto:info@damascus-steel.ru">info@damascus-steel.ru</a></p>
+                    <p>Время работы: Пн-Пт 9:00-18:00</p>
+                </div>
+                <div class="contact-info">
+                    <h3>Мастерская</h3>
+                    <p>Главный кузнец: Иванов Петр Сергеевич</p>
+                    <p>Телефон мастерской: <a href="tel:+74951234568">+7 (495) 123-45-68</a></p>
+                    <p>Экскурсии: по предварительной записи</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
